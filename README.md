@@ -8,7 +8,8 @@ Designed for Linux environments, specifically tested on **Fedora 43 Workstation 
 
 - **Batch Processing:** Converts all `.pptx` files in the current directory at once.
 - **Headless Mode:** Runs in the background without opening the LibreOffice GUI.
-- **Error Handling:** Checks for LibreOffice installation and ensures files exist before processing.
+- **Smart Safety:** Checks for LibreOffice installation before running.
+- **Optional Cleanup:** Can automatically delete original files after successful conversion.
 
 ## Prerequisites
 
@@ -24,20 +25,32 @@ sudo dnf install libreoffice
 sudo apt install libreoffice
 ```
 
+## Installation
+
+1. Clone this repository or download the script.
+2. Move the script (`pptx2pdf.sh`) into the directory containing your `.pptx` files.
+3. Open a terminal in that directory.
+4. Grant execution permission:
+   ```bash
+   chmod +x pptx2pdf.sh
+   ```
+
 ## Usage
 
-### Standard Conversion (Keep original files)
-Run the script without arguments to convert files and keep the `.pptx` originals:
+### 1. Standard Conversion (Keep Original Files)
+Run the script without arguments to convert files and **keep** the source `.pptx` files:
+
 ```bash
-./pptx_to_pdf_converter.sh
+./pptx2pdf.sh
 ```
 
-### Conversion with Deletion (Remove original files)
-Use the `-d` or `--delete` flag to **permanently delete** the source `.pptx` files after a successful conversion:
-```bash
-./pptx_to_pdf_converter.sh -d
-```
+### 2. Conversion with Deletion (Remove Original Files)
+Use the `-d` or `--delete` flag to **permanently delete** the source `.pptx` files after a successful conversion.
 *Note: The script waits 3 seconds before starting in delete mode to allow cancellation.*
+
+```bash
+./pptx2pdf.sh -d
+```
 
 ## License
 
