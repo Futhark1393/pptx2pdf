@@ -26,19 +26,18 @@ sudo apt install libreoffice
 
 ## Usage
 
-1. **Download the script** or clone this repository.
-2. **Move the script** (`pptx_to_pdf_converter.sh`) into the directory containing the `.pptx` files you want to convert.
-3. Open a terminal in that directory.
-4. Grant execution permission to the script:
-   ```bash
-   chmod +x pptx_to_pdf_converter.sh
-   ```
-5. Run the script:
-   ```bash
-   ./pptx_to_pdf_converter.sh
-   ```
+### Standard Conversion (Keep original files)
+Run the script without arguments to convert files and keep the `.pptx` originals:
+```bash
+./pptx_to_pdf_converter.sh
+```
 
-The script will process each file and generate a corresponding PDF in the same directory.
+### Conversion with Deletion (Remove original files)
+Use the `-d` or `--delete` flag to **permanently delete** the source `.pptx` files after a successful conversion:
+```bash
+./pptx_to_pdf_converter.sh -d
+```
+*Note: The script waits 3 seconds before starting in delete mode to allow cancellation.*
 
 ## License
 
